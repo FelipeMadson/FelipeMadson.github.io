@@ -135,6 +135,7 @@ export const PROJECT_CATEGORIES: readonly ProjectCategory[] = [
         },
         links: {
           repo: 'https://github.com/FelipeMadson/doc-citavel-rag',
+          live: 'https://doc-citavel-rag.vercel.app/',
         },
       },
     ],
