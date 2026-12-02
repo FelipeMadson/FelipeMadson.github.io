@@ -87,7 +87,28 @@ export const PROJECT_CATEGORIES: readonly ProjectCategory[] = [
     summary:
       'Aplicações web com arquitetura de componentes tipados, acessibilidade por teclado e consumo real de dados.',
     stack: ['TypeScript', 'React', 'CSS'],
-    projects: [],
+    projects: [
+      {
+        id: 'pg-explain-lens',
+        title: 'PG Explain Lens',
+        status: 'publicado',
+        summary:
+          'Explorador visual client-side de planos EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) do PostgreSQL com árvore de tempo exclusivo vs. total, detector determinístico de gargalos, comparação antes/depois e navegação completa por teclado.',
+        outcome:
+          'Validação de entrada com Zod e limites anti-DoS (2 MB, 64 níveis, 2.000 nós), 5 cenários medidos em PostgreSQL 16.14, 21 testes automatizados (Vitest) e build estático no GitHub Pages.',
+        stack: ['TypeScript', 'React', 'Vite', 'Zod', 'Vitest'],
+        image: {
+          src: '/projects/pg-explain-lens-explorar.png',
+          alt: 'Interface do PG Explain Lens exibindo a árvore de execução Nested Loop de Itens de pedidos com inspetor de cardinalidade e distribuição de tempo',
+          width: 1440,
+          height: 900,
+        },
+        links: {
+          repo: 'https://github.com/FelipeMadson/pg-explain-lens',
+          live: 'https://felipemadson.github.io/pg-explain-lens/',
+        },
+      },
+    ],
   },
   {
     id: 'automacao-ia-llm',
