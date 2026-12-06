@@ -78,6 +78,43 @@ export const PROJECT_CATEGORIES: readonly ProjectCategory[] = [
           live: 'https://felipemadson.github.io/chamados-sla/',
         },
       },
+      {
+        id: 'logitrans-sqli',
+        title: 'LogiTrans — SQL Injection',
+        status: 'publicado',
+        summary:
+          'Estudo de caso de segurança de aplicações (IFB, trabalho em grupo): portal fictício de rastreio de cargas com uma rota vulnerável a SQL Injection e uma rota corrigida com validação do identificador no servidor e consulta parametrizada.',
+        outcome:
+          'Quatro testes automatizados (pytest) comparam as duas rotas: UNION SELECT e injeção por atraso funcionam na vulnerável e são barrados com erro 400 na segura. Projeto educacional, para execução local.',
+        stack: ['Python', 'Flask', 'SQLite', 'pytest'],
+        links: {
+          repo: 'https://github.com/FelipeMadson/logitrans-sqli-estudo-caso-01',
+        },
+      },
+      {
+        id: 'compras-ifb',
+        title: 'Lista de Compras IFB',
+        status: 'publicado',
+        summary:
+          'Aplicativo móvel de lista de compras (disciplina de Desenvolvimento para Dispositivos Móveis, IFB) com arquitetura em camadas, persistência em SQLite, estado com Riverpod, rotas com GoRouter e sincronização offline-first com recuo exponencial.',
+        outcome:
+          'Testes automatizados em quatro frentes (regras de domínio, retentativa, SQLite em memória e fluxo de interface), executáveis sem emulador. APK disponível nas releases do repositório.',
+        stack: ['Flutter', 'Dart', 'SQLite', 'Riverpod', 'Kotlin'],
+        links: {
+          repo: 'https://github.com/FelipeMadson/compras-ifb',
+        },
+      },
+      {
+        id: 'campus-event-planner',
+        title: 'Planejador de Eventos do Campus',
+        status: 'publicado',
+        summary:
+          'Aplicação de console em Python para gerenciar eventos do IFConecta (IFB): adicionar eventos, ver os próximos, filtrar por categoria ou data, marcar participação e gerar relatórios simples. Desenvolvido em dupla com Anne Sá.',
+        stack: ['Python'],
+        links: {
+          repo: 'https://github.com/FelipeMadson/campus-event-planner-anne-karoline-felipe-madson',
+        },
+      },
     ],
   },
   {
