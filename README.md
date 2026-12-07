@@ -1,32 +1,45 @@
-# React + TypeScript + Vite
+# Portfólio — Felipe Madison
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Site de portfólio de Felipe Madison, desenvolvedor full-stack em Brasília (Python, TypeScript, React, PostgreSQL e IA aplicada). Apresenta os projetos organizados em pastas por área, a stack e os contatos.
 
-Currently, two official plugins are available:
+**Site publicado:** https://felipemadson.github.io/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React 19 + TypeScript (Vite 8)
+- Tailwind CSS 4
+- Motion (animações) e Lenis (rolagem suave)
+- Fontes Geist e Geist Mono (`@fontsource-variable`)
+- Oxlint para lint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Como rodar
 
-## Expanding the Oxlint configuration
+Requer Node.js 22 (versão usada no deploy).
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm ci          # instala as dependências
+npm run dev     # servidor de desenvolvimento (Vite)
+npm run lint    # oxlint
+npm run build   # tsc -b + vite build, gera ./dist
+npm run preview # serve o build local
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Deploy
+
+O deploy é automático no GitHub Pages por `.github/workflows/deploy.yml`: a cada push na branch `main` (ou manualmente, via `workflow_dispatch`) o fluxo instala as dependências com `npm ci`, roda `npm run lint` e `npm run build` e publica a pasta `dist`.
+
+## Estrutura
+
+```text
+index.html            metadados, Open Graph, JSON-LD e fallback <noscript>
+public/               favicon, imagem de capa, robots.txt, sitemap.xml e capturas dos projetos
+src/
+  main.tsx, App.tsx   ponto de entrada e composição da página
+  components/         seções (Hero, Sobre, Projetos, Stack, Contato), Header e Footer
+  data/profile.ts     conteúdo: perfil, navegação, categorias e projetos
+  hooks/, lib/        rolagem suave e constantes de movimento
+  index.css           estilos globais e tokens de design
+docs/                 referências de design
+```
+
+Para incluir um projeto, edite `src/data/profile.ts` (`PROJECT_CATEGORIES`). A imagem do projeto é opcional.

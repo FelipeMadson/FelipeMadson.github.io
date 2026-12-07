@@ -45,7 +45,7 @@ function StatusBadge({ status }: { status: PortfolioProject['status'] }) {
   const isPublished = status === 'publicado'
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-2 border px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.12em] ${
+      className={`inline-flex shrink-0 items-center gap-2 border px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em] ${
         isPublished
           ? 'border-[#FF6A3D]/40 bg-[#FF6A3D]/10 text-[#EDEDEA]'
           : 'border-[var(--hairline)] bg-[#0A0A0B]/70 text-[#A1A19B]'
@@ -68,7 +68,7 @@ function StackList({ label, items }: { label: string; items: readonly string[] }
       {items.map((tech) => (
         <li
           key={tech}
-          className="inline-flex items-center border border-[var(--hairline)] bg-[#0A0A0B]/60 px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.04em] text-[#A1A19B]"
+          className="inline-flex items-center border border-[var(--hairline)] bg-[#0A0A0B]/60 px-2.5 py-0.5 font-mono text-xs tracking-[0.04em] text-[#A1A19B]"
         >
           {tech}
         </li>
@@ -204,7 +204,7 @@ function CategoryFolder({ category }: { category: ProjectCategory }) {
       {/* Aba da pasta */}
       <span
         aria-hidden="true"
-        className={`folder-tab absolute left-0 top-0 z-10 inline-flex h-[27px] items-center gap-2 border border-b-0 px-3 font-mono text-[0.6875rem] uppercase tracking-[0.12em] ${
+        className={`folder-tab absolute left-0 top-0 z-10 inline-flex h-[27px] items-center gap-2 border border-b-0 px-3 font-mono text-xs uppercase tracking-[0.12em] ${
           isOpen
             ? 'border-[var(--hairline-strong)] bg-[#151518] text-[#EDEDEA]'
             : 'border-[var(--hairline)] bg-[#111113] text-[#8A8A83]'
@@ -243,7 +243,7 @@ function CategoryFolder({ category }: { category: ProjectCategory }) {
             </span>
 
             <span className="flex items-center gap-3">
-              <span className="border border-[var(--hairline)] bg-[#0A0A0B]/70 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-[#A1A19B]">
+              <span className="border border-[var(--hairline)] bg-[#0A0A0B]/70 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em] text-[#A1A19B]">
                 {formatProjectCount(count)}
               </span>
               <span

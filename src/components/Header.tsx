@@ -8,6 +8,7 @@ export function Header() {
   const [activeSection, setActiveSection] = useState<string>('')
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLElement>(null)
   const scrolledRef = useRef(false)
   const activeSectionRef = useRef('')
   const prefersReducedMotion = useReducedMotion()
@@ -85,8 +86,20 @@ export function Header() {
       }
     }
 
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null
+      if (!target) return
+      if (menuButtonRef.current?.contains(target)) return
+      if (menuRef.current?.contains(target)) return
+      setMenuOpen(false)
+    }
+
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('pointerdown', handlePointerDown)
+    }
   }, [menuOpen])
 
   const showSurface = scrolled || menuOpen
@@ -152,6 +165,7 @@ export function Header() {
       <AnimatePresence>
         {menuOpen && (
           <motion.nav
+            ref={menuRef}
             id="mobile-nav"
             aria-label="Navegação móvel"
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
@@ -165,7 +179,10 @@ export function Header() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={() => {
+                      setMenuOpen(false)
+                      menuButtonRef.current?.focus()
+                    }}
                     className="flex min-h-12 items-center justify-between py-3 text-base tracking-[-0.015em] text-[#EDEDEA] transition-colors hover:text-[#FF6A3D]"
                   >
                     <span>{item.label}</span>
